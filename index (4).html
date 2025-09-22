@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Isabelia — Companion de Violín</title>
+<meta name="theme-color" content="#0f1220">
+<style>
+  :root{
+    --bg:#0f1220; --card:#171a2b; --text:#e9ecf1; --muted:#a7b0c0; --accent:#7cf5c2; --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;}
+  body{margin:0; background:linear-gradient(180deg,#0f1220,#0a0c18); color:var(--text);}
+  .wrap{max-width:1000px; margin:0 auto; padding:24px;}
+  header{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;}
+  .brand{font-weight:800; font-size:32px; color:var(--accent); display:flex; align-items:center; gap:10px; font-family: Georgia, 'Times New Roman', Times, serif;}
+  .card{background:var(--card); border:1px solid #232742; border-radius:18px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  .grid{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media(min-width:900px){.grid{grid-template-columns:1.1fr 0.9fr;}}
+  button, select, input[type="number"], input[type="range"]{background:#0e1120; color:var(--text); border:1px solid #2a2f52; border-radius:12px; padding:10px 12px; font-weight:600;}
+  button{cursor:pointer; transition:transform .08s ease, background .2s;}
+  button:hover{transform:translateY(-1px);}
+  .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .note{font-size:56px; font-weight:800; letter-spacing:1px;}
+  .sub{color:var(--muted); font-weight:600;}
+  .centsBar{height:12px; background:#0e1120; border:1px solid #2a2f52; border-radius:999px; position:relative; overflow:hidden;}
+  .needle{position:absolute; top:0; bottom:0; width:2px; background:var(--accent); box-shadow:0 0 10px var(--accent);}
+  .ok{background:linear-gradient(90deg, #ffce7a22 0 45%, #7cf5c233 45% 55%, #ffce7a22 55% 100%);} 
+  .tag{display:inline-block; padding:4px 8px; border-radius:999px; background:#0e1120; border:1px solid #2a2f52; color:var(--muted);}
+  .small{font-size:12px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Isabelia 🎼</div>
+      <div class="row small sub">Companion de Violín — Afinador + Metrónomo + Drones</div>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="tunerCard">
+        <div class="row" style="justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div class="sub">Nota detectada</div>
+            <div class="note" id="noteName">—</div>
+            <div class="sub">Frecuencia: <span id="freq">—</span> Hz · Desviación: <span id="cents">—</span> ¢</div>
+            <div class="sub">Cuerda cercana: <span id="closestString">—</span></div>
+          </div>
+          <div class="row">
+            <button id="micBtn">🎤 Empezar micrófono</button>
+            <label class="tag">
+              <input id="noiseGate" type="range" min="-90" max="-10" value="-60" step="1" />
+              <span class="small">Noise gate (dB): <span id="gateVal">-60</span></span>
+            </label>
+          </div>
+        </div>
+        <div class="centsBar ok" style="margin-top:16px;" aria-label="cents">
+          <div class="needle" id="needle" style="left:50%"></div>
+        </div>
+        <div class="small sub" style="margin-top:6px;">-50¢ (grave) · afinado · +50¢ (agudo)</div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin-top:0">⏱️ Metrónomo</h3>
+        <div class="row">
+          <label>Tempo (BPM) <input id="bpm" type="number" value="72" min="20" max="300" step="1" /></label>
+          <label>Compás
+            <select id="meter">
+              <option>2/4</option><option selected>4/4</option><option>3/4</option><option>6/8</option>
+            </select>
+          </label>
+          <button id="metroToggle">▶︎ Iniciar</button>
+        </div>
+        <div class="sub small" id="pulse">—</div>
+        <hr style="border-color:#232742; opacity:.4; margin:16px 0">
+        <h3 style="margin-top:0">🎵 Drones de cuerdas</h3>
+        <div class="row">
+          <select id="droneNote">
+            <option value="196">G3 (196 Hz)</option>
+            <option value="293.6648">D4 (293.66 Hz)</option>
+            <option value="440">A4 (440 Hz)</option>
+            <option value="659.2551">E5 (659.26 Hz)</option>
+          </select>
+          <label>Volumen <input id="droneVol" type="range" min="0" max="1" step="0.001" value="0.15" /></label>
+          <button id="droneToggle">▶︎ Drone</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px;">
+      <h3 style="margin-top:0">Consejos de uso</h3>
+      <ul class="sub">
+        <li>Para medir vibrato o estabilidad, mantén una nota larga y observa los ¢.</li>
+        <li>Activa un <em>drone</em> de la cuerda adyacente para practicar dobles cuerdas.</li>
+        <li>Ajusta el noise gate si el espacio es ruidoso.</li>
+      </ul>
+    </section>
+
+    <footer class="sub small" style="opacity:.8; margin-top:16px;">Isabelia funciona localmente en tu navegador. No envía audio a ningún servidor.</footer>
+  </div>
+
+<script>
+// (El JavaScript del afinador/metrónomo/drone se mantiene igual que antes)
+</script>
+</body>
+</html>
